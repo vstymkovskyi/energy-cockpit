@@ -1,4 +1,4 @@
-/*! energy-cockpit v0.52.0-beta.5 - MIT License */
+/*! energy-cockpit v0.52.0-beta.6 - MIT License */
 const WD = globalThis.WD;
 if (!WD) throw new Error("energy-cockpit: WD fehlt – Hauptdatei zuerst laden");
 /* ---- editor-i18n en + forms ---- */
@@ -352,6 +352,14 @@ if (!WD) throw new Error("energy-cockpit: WD fehlt – Hauptdatei zuerst laden")
     'Strompreis je Stunde als Balken': 'Hourly electricity price as bars',
     'Strompreis je Stunde als Balken (aus dem Preis-Sensor)': 'Hourly electricity price as bars (from the price sensor)',
     'Optional. Zeigt über dem Energiefluss den Strompreis je Stunde für heute und, wenn der Sensor eine Vorschau hat (Tibber, Nord Pool, EPEX Spot u. a.), auch für morgen. Grün ist günstig, rot teuer, die laufende Stunde ist umrandet. Nimmt den Sensor aus „Strompreis Bezug“. Ein anderer Sensor geht in YAML: price_chart: sensor.mein_preis': 'Optional. Shows the hourly electricity price above the energy flow for today and, if the sensor has a forecast (Tibber, Nord Pool, EPEX Spot, etc.), also for tomorrow. Green is cheap, red is expensive, the current hour is outlined. Uses the “Import electricity price” sensor. Another sensor works in YAML: price_chart: sensor.mein_preis',
+    'Kosten und Erlös pro Stunde anzeigen (Haus und Netz)': 'Show cost and revenue per hour (house and grid)',
+    'Optional, braucht den Strompreis (grid_price oder grid_price_ct) und für den Erlös die Einspeisevergütung (feed_in oder feed_in_ct). Die Haus-Kachel zeigt den Netzanteil in Euro pro Stunde, die Netz-Kachel beim Bezug die Kosten und bei Einspeisung den Erlös, jeweils aus der Leistung mal Preis.': 'Optional; needs the electricity price (grid_price or grid_price_ct) and for revenue the feed-in tariff (feed_in or feed_in_ct). The house tile shows the grid share in euros per hour; the grid tile shows cost when importing and revenue when exporting, each from power times price.',
+    'Sprungfilter: größte denkbare Leistung (kW)': 'Jump filter: largest plausible power (kW)',
+    'Optional. Springt ein Gesamtzähler in Home Assistant kurz auf 0 und zählt danach den ganzen Lebenswert neu, steht plötzlich ein riesiger Ertrag in der Statistik. Mit diesem Wert zählt ein Zeitraum, der mehr Energie bringt als diese Leistung in der Zeit schaffen kann, nicht mit. Zum Beispiel 30 für ein Einfamilienhaus. Leer lassen schaltet den Filter aus.': 'Optional. If a lifetime meter in Home Assistant briefly jumps to 0 and then recounts the full lifetime value, a huge yield suddenly appears in the statistics. With this value, a period that delivers more energy than that power can produce in the time is ignored. For example 30 for a single-family home. Leave empty to turn the filter off.',
+    'Geldkacheln: Spalten (leer = automatisch)': 'Money tiles: columns (empty = automatic)',
+    'Optional. Legt fest, wie viele Kacheln nebeneinander stehen (1 bis 4): Solar-Ersparnis, Einspeiseerlös, Stromkosten Netz und Autarkie. Leer lassen: Die Karte wählt selbst, auf schmalen Karten zu zweit. Mit 1 stehen sie untereinander, praktisch für eine schmale Karte neben der Energiefluss-Karte.': 'Optional. Sets how many tiles sit side by side (1 to 4): solar savings, feed-in revenue, grid electricity cost and independence. Leave empty: the card chooses itself, two abreast on narrow cards. With 1 they stack, useful for a narrow card next to the energy-flow card.',
+    'Name der Restkachel bei „Kosten pro Verbraucher“': 'Name of the remainder tile for “Cost per consumer”',
+    'Optional, nur mit „Kosten pro Verbraucher: auch Nicht erfasst“. Gibt der Kachel für den Rest einen eigenen Namen, zum Beispiel „Haus“. Leer lassen: „Nicht erfasst“.': 'Optional, only with “Cost per consumer: include Unmetered too”. Gives the remainder tile its own name, for example “House”. Leave empty: “Unmetered”.',
     'Live-Linie über dem Haus (Minuten)': 'Live line above the house (minutes)',
     'Optional. Zeigt über dem Haus eine Linie für Erzeugung (gelb) und Verbrauch (türkis) der letzten Minuten, zum Beispiel 60. Grün ist Überschuss, rot Bezug aus Netz oder Batterie. Leer: keine Linie. Nicht in der 3D-Ansicht und der Kurzansicht.': 'Optional. Shows a line above the house for generation (yellow) and consumption (turquoise) of the last minutes, for example 60. Green is surplus, red is import from grid or battery. Empty: no line. Not in the 3D view or the compact view.',
     'Donut der Energiequellen (Netz, Solar, Batterie)': 'Donut of energy sources (grid, solar, battery)',
@@ -556,10 +564,18 @@ if (!WD) throw new Error("energy-cockpit: WD fehlt – Hauptdatei zuerst laden")
     'Klick auf die Batterie-Kachel öffnet': 'A click on the battery tile opens',
     'Klimaanlage': 'Air conditioner',
     'Kosten': 'Cost',
+    'Kosten und Erlös pro Stunde anzeigen (Haus und Netz)': 'Show cost and revenue per hour (house and grid)',
     'Kosten pro Verbraucher': 'Cost per consumer',
     'Kosten pro Verbraucher (Liste, siehe Assistent)': 'Cost per consumer (list, see the assistant)',
     'Kosten pro Verbraucher (optional)': 'Cost per consumer (optional)',
     'Kosten pro Verbraucher: auch „Nicht erfasst“': 'Cost per consumer: include “Unmetered” too',
+    'Geldkacheln: Spalten (leer = automatisch)': 'Money tiles: columns (empty = automatic)',
+    'Name der Restkachel bei „Kosten pro Verbraucher“': 'Name of the remainder tile for “Cost per consumer”',
+    'Optional, braucht den Strompreis (grid_price oder grid_price_ct) und für den Erlös die Einspeisevergütung (feed_in oder feed_in_ct). Die Haus-Kachel zeigt den Netzanteil in Euro pro Stunde, die Netz-Kachel beim Bezug die Kosten und bei Einspeisung den Erlös, jeweils aus der Leistung mal Preis.': 'Optional; needs the electricity price (grid_price or grid_price_ct) and for revenue the feed-in tariff (feed_in or feed_in_ct). The house tile shows the grid share in euros per hour; the grid tile shows cost when importing and revenue when exporting, each from power times price.',
+    'Optional, nur mit „Kosten pro Verbraucher: auch Nicht erfasst“. Gibt der Kachel für den Rest einen eigenen Namen, zum Beispiel „Haus“. Leer lassen: „Nicht erfasst“.': 'Optional, only with “Cost per consumer: include Unmetered too”. Gives the remainder tile its own name, for example “House”. Leave empty: “Unmetered”.',
+    'Optional. Legt fest, wie viele Kacheln nebeneinander stehen (1 bis 4): Solar-Ersparnis, Einspeiseerlös, Stromkosten Netz und Autarkie. Leer lassen: Die Karte wählt selbst, auf schmalen Karten zu zweit. Mit 1 stehen sie untereinander, praktisch für eine schmale Karte neben der Energiefluss-Karte.': 'Optional. Sets how many tiles sit side by side (1 to 4): solar savings, feed-in revenue, grid electricity cost and independence. Leave empty: the card chooses itself, two abreast on narrow cards. With 1 they stack, useful for a narrow card next to the energy-flow card.',
+    'Optional. Springt ein Gesamtzähler in Home Assistant kurz auf 0 und zählt danach den ganzen Lebenswert neu, steht plötzlich ein riesiger Ertrag in der Statistik. Mit diesem Wert zählt ein Zeitraum, der mehr Energie bringt als diese Leistung in der Zeit schaffen kann, nicht mit. Zum Beispiel 30 für ein Einfamilienhaus. Leer lassen schaltet den Filter aus.': 'Optional. If a lifetime meter in Home Assistant briefly jumps to 0 and then recounts the full lifetime value, a huge yield suddenly appears in the statistics. With this value, a period that delivers more energy than that power can produce in the time is ignored. For example 30 for a single-family home. Leave empty to turn the filter off.',
+    'Sprungfilter: größte denkbare Leistung (kW)': 'Jump filter: largest plausible power (kW)',
     'Kühlschrank': 'Fridge',
     'Kurzansicht (kompakt)': 'Compact view',
     'kWh je Liter (nur Öl, Standard 10)': 'kWh per litre (oil only, default 10)',

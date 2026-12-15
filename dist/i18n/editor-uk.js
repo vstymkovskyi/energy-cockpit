@@ -1,4 +1,4 @@
-/*! energy-cockpit v0.52.0-beta.5 - MIT License */
+/*! energy-cockpit v0.52.0-beta.6 - MIT License */
 const WD = globalThis.WD;
 if (!WD) throw new Error("energy-cockpit: WD fehlt – Hauptdatei zuerst laden");
 /* ---- editor-i18n uk + forms-uk ---- */
@@ -352,6 +352,14 @@ if (!WD) throw new Error("energy-cockpit: WD fehlt – Hauptdatei zuerst laden")
     'Strompreis je Stunde als Balken': 'Ціна електроенергії по годинах стовпчиками',
     'Strompreis je Stunde als Balken (aus dem Preis-Sensor)': 'Ціна електроенергії по годинах стовпчиками (з сенсора ціни)',
     'Optional. Zeigt über dem Energiefluss den Strompreis je Stunde für heute und, wenn der Sensor eine Vorschau hat (Tibber, Nord Pool, EPEX Spot u. a.), auch für morgen. Grün ist günstig, rot teuer, die laufende Stunde ist umrandet. Nimmt den Sensor aus „Strompreis Bezug“. Ein anderer Sensor geht in YAML: price_chart: sensor.mein_preis': 'Необов’язково. Над потоком енергії показує погодинну ціну на сьогодні і, якщо сенсор має прогноз (Tibber, Nord Pool, EPEX Spot тощо), також на завтра. Зелений — дешево, червоний — дорого, поточна година обведена. Бере сенсор із «Ціна імпорту». Інший сенсор — у YAML: price_chart: sensor.mein_preis',
+    'Kosten und Erlös pro Stunde anzeigen (Haus und Netz)': 'Показувати вартість і дохід за годину (будинок і мережа)',
+    'Optional, braucht den Strompreis (grid_price oder grid_price_ct) und für den Erlös die Einspeisevergütung (feed_in oder feed_in_ct). Die Haus-Kachel zeigt den Netzanteil in Euro pro Stunde, die Netz-Kachel beim Bezug die Kosten und bei Einspeisung den Erlös, jeweils aus der Leistung mal Preis.': 'Необов’язково; потрібна ціна електроенергії (grid_price або grid_price_ct) і для доходу тариф віддачі (feed_in або feed_in_ct). Картка будинку показує частку мережі в євро за годину; картка мережі — вартість при імпорті й дохід при віддачі, кожне з потужності помноженої на ціну.',
+    'Sprungfilter: größte denkbare Leistung (kW)': 'Фільтр стрибків: найбільша можлива потужність (кВт)',
+    'Optional. Springt ein Gesamtzähler in Home Assistant kurz auf 0 und zählt danach den ganzen Lebenswert neu, steht plötzlich ein riesiger Ertrag in der Statistik. Mit diesem Wert zählt ein Zeitraum, der mehr Energie bringt als diese Leistung in der Zeit schaffen kann, nicht mit. Zum Beispiel 30 für ein Einfamilienhaus. Leer lassen schaltet den Filter aus.': 'Необов’язково. Якщо лічильник за весь час у Home Assistant коротко стрибає на 0 і далі знову рахує повний ресурс, у статистиці раптом з’являється величезний виробіток. З цим значенням період, що дає більше енергії, ніж така потужність може за цей час, не враховується. Наприклад 30 для приватного будинку. Порожньо вимикає фільтр.',
+    'Geldkacheln: Spalten (leer = automatisch)': 'Грошові картки: стовпці (порожньо = автоматично)',
+    'Optional. Legt fest, wie viele Kacheln nebeneinander stehen (1 bis 4): Solar-Ersparnis, Einspeiseerlös, Stromkosten Netz und Autarkie. Leer lassen: Die Karte wählt selbst, auf schmalen Karten zu zweit. Mit 1 stehen sie untereinander, praktisch für eine schmale Karte neben der Energiefluss-Karte.': 'Необов’язково. Скільки карток стоять поруч (1–4): економія сонця, дохід віддачі, вартість мережі та автономність. Порожньо: картка обирає сама, на вузьких — по дві. З 1 вони одна під одною, зручно для вузької картки поруч із потоком енергії.',
+    'Name der Restkachel bei „Kosten pro Verbraucher“': 'Назва картки залишку для «Вартість за споживачем»',
+    'Optional, nur mit „Kosten pro Verbraucher: auch Nicht erfasst“. Gibt der Kachel für den Rest einen eigenen Namen, zum Beispiel „Haus“. Leer lassen: „Nicht erfasst“.': 'Необов’язково, лише з «Вартість за споживачем: також Не враховано». Дає картці залишку власну назву, наприклад «Будинок». Порожньо: «Не враховано».',
     'Live-Linie über dem Haus (Minuten)': 'Жива лінія над будинком (хвилини)',
     'Optional. Zeigt über dem Haus eine Linie für Erzeugung (gelb) und Verbrauch (türkis) der letzten Minuten, zum Beispiel 60. Grün ist Überschuss, rot Bezug aus Netz oder Batterie. Leer: keine Linie. Nicht in der 3D-Ansicht und der Kurzansicht.': 'Необов’язково. Над будинком показує лінію генерації (жовта) і споживання (бірюзова) за останні хвилини, наприклад 60. Зелений — надлишок, червоний — імпорт з мережі чи акумулятора. Порожньо: без лінії. Не в 3D і не в стислому вигляді.',
     'Donut der Energiequellen (Netz, Solar, Batterie)': 'Donut джерел енергії (мережа, сонце, акумулятор)',
@@ -556,10 +564,18 @@ if (!WD) throw new Error("energy-cockpit: WD fehlt – Hauptdatei zuerst laden")
     'Klick auf die Batterie-Kachel öffnet': 'Клік по картці акумулятора відкриває',
     'Klimaanlage': 'Кондиціонер',
     'Kosten': 'Вартість',
+    'Kosten und Erlös pro Stunde anzeigen (Haus und Netz)': 'Показувати вартість і дохід за годину (будинок і мережа)',
     'Kosten pro Verbraucher': 'Вартість за споживачем',
     'Kosten pro Verbraucher (Liste, siehe Assistent)': 'Вартість за споживачем (список, див. майстер)',
     'Kosten pro Verbraucher (optional)': 'Вартість за споживачем (необов’язково)',
     'Kosten pro Verbraucher: auch „Nicht erfasst“': 'Вартість за споживачем: також «Не враховано»',
+    'Geldkacheln: Spalten (leer = automatisch)': 'Грошові картки: стовпці (порожньо = автоматично)',
+    'Name der Restkachel bei „Kosten pro Verbraucher“': 'Назва картки залишку для «Вартість за споживачем»',
+    'Optional, braucht den Strompreis (grid_price oder grid_price_ct) und für den Erlös die Einspeisevergütung (feed_in oder feed_in_ct). Die Haus-Kachel zeigt den Netzanteil in Euro pro Stunde, die Netz-Kachel beim Bezug die Kosten und bei Einspeisung den Erlös, jeweils aus der Leistung mal Preis.': 'Необов’язково; потрібна ціна електроенергії (grid_price або grid_price_ct) і для доходу тариф віддачі (feed_in або feed_in_ct). Картка будинку показує частку мережі в євро за годину; картка мережі — вартість при імпорті й дохід при віддачі, кожне з потужності помноженої на ціну.',
+    'Optional, nur mit „Kosten pro Verbraucher: auch Nicht erfasst“. Gibt der Kachel für den Rest einen eigenen Namen, zum Beispiel „Haus“. Leer lassen: „Nicht erfasst“.': 'Необов’язково, лише з «Вартість за споживачем: також Не враховано». Дає картці залишку власну назву, наприклад «Будинок». Порожньо: «Не враховано».',
+    'Optional. Legt fest, wie viele Kacheln nebeneinander stehen (1 bis 4): Solar-Ersparnis, Einspeiseerlös, Stromkosten Netz und Autarkie. Leer lassen: Die Karte wählt selbst, auf schmalen Karten zu zweit. Mit 1 stehen sie untereinander, praktisch für eine schmale Karte neben der Energiefluss-Karte.': 'Необов’язково. Скільки карток стоять поруч (1–4): економія сонця, дохід віддачі, вартість мережі та автономність. Порожньо: картка обирає сама, на вузьких — по дві. З 1 вони одна під одною, зручно для вузької картки поруч із потоком енергії.',
+    'Optional. Springt ein Gesamtzähler in Home Assistant kurz auf 0 und zählt danach den ganzen Lebenswert neu, steht plötzlich ein riesiger Ertrag in der Statistik. Mit diesem Wert zählt ein Zeitraum, der mehr Energie bringt als diese Leistung in der Zeit schaffen kann, nicht mit. Zum Beispiel 30 für ein Einfamilienhaus. Leer lassen schaltet den Filter aus.': 'Необов’язково. Якщо лічильник за весь час у Home Assistant коротко стрибає на 0 і далі знову рахує повний ресурс, у статистиці раптом з’являється величезний виробіток. З цим значенням період, що дає більше енергії, ніж така потужність може за цей час, не враховується. Наприклад 30 для приватного будинку. Порожньо вимикає фільтр.',
+    'Sprungfilter: größte denkbare Leistung (kW)': 'Фільтр стрибків: найбільша можлива потужність (кВт)',
     'Kühlschrank': 'Холодильник',
     'Kurzansicht (kompakt)': 'Короткий вигляд',
     'kWh je Liter (nur Öl, Standard 10)': 'кВт·год на літр (лише олива, стандарт 10)',
