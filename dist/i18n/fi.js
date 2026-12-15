@@ -1,4 +1,4 @@
-/*! energy-cockpit v0.52.0-beta.6 - MIT License */
+/*! energy-cockpit v0.53.0-beta.1 - MIT License */
 const WD = globalThis.WD;
 if (!WD) throw new Error("energy-cockpit: WD fehlt – Hauptdatei zuerst laden");
 /* ---- i18n-fi.js ---- */
@@ -160,6 +160,16 @@ WD.addTranslations('fi', {
   'flow.title': "Energiavirta",
   'flow.pv': "Aurinko",
   'flow.pv2': "Aurinko 2",
+  'ctl.on': "päällä",
+  'ctl.off': "pois",
+  'sth.title': "Aurinkolämpö",
+  'sth.collector': "Keräin",
+  'sth.tank': "Varaaja",
+  'sth.pump.on': "Pumppu käy",
+  'sth.pump.off': "Pumppu pois",
+  'sth.on': "Lämmittää",
+  'sth.today': "Lämpö tänään",
+  'sth.saved': "Säästetty sähkö",
   'flow.grid2': "Toinen mittari",
   'flow.grid': "Verkko",
   'flow.battery': "Akku",

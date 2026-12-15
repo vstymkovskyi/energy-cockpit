@@ -1,4 +1,4 @@
-/*! energy-cockpit v0.52.0-beta.6 - MIT License */
+/*! energy-cockpit v0.53.0-beta.1 - MIT License */
 const WD = globalThis.WD;
 if (!WD) throw new Error("energy-cockpit: WD fehlt – Hauptdatei zuerst laden");
 /* ---- i18n-fr.js ---- */
@@ -135,6 +135,16 @@ WD.addTranslations('fr', {
   'flow.title': "Flux énergétique",
   'flow.pv': "Panneaux solaires",
   'flow.pv2': "PV 2",
+  'ctl.on': "marche",
+  'ctl.off': "arrêt",
+  'sth.title': "Solaire thermique",
+  'sth.collector': "Capteur",
+  'sth.tank': "Ballon",
+  'sth.pump.on': "Pompe en marche",
+  'sth.pump.off': "Pompe arrêtée",
+  'sth.on': "Chauffe",
+  'sth.today': "Chaleur aujourd’hui",
+  'sth.saved': "Électricité économisée",
   'flow.grid2': "Deuxième compteur",
   'flow.grid': "Réseau",
   'flow.battery': "Batterie",

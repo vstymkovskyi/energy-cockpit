@@ -1,10 +1,10 @@
-/*! energy-cockpit v0.52.0-beta.6 - MIT License */
+/*! energy-cockpit v0.53.0-beta.1 - MIT License */
 const WD = globalThis.WD;
 if (!WD) throw new Error("energy-cockpit: WD fehlt – Hauptdatei zuerst laden");
 /* ---- i18n-en.js ---- */
 /* Englische Übersetzungen für Kartentexte während der Laufzeit. */
 WD.addTranslations('en', {
-  'flow.title': 'Energy flow', 'flow.pv': 'Solar', 'flow.pv2': 'Solar 2', 'flow.grid2': 'Second meter', 'flow.grid': 'Grid', 'flow.battery': 'Battery', 'flow.home': 'Consumption',
+  'flow.title': 'Energy flow', 'flow.pv': 'Solar', 'flow.pv2': 'Solar 2', 'ctl.on': 'on', 'ctl.off': 'off', 'sth.title': 'Solar thermal', 'sth.collector': 'Collector', 'sth.tank': 'Tank', 'sth.pump.on': 'Pump on', 'sth.pump.off': 'Pump off', 'sth.on': 'Heating', 'sth.today': 'Heat today', 'sth.saved': 'Power saved', 'flow.grid2': 'Second meter', 'flow.grid': 'Grid', 'flow.battery': 'Battery', 'flow.home': 'Consumption',
   'flow.cons_total': 'Consumers', 'flow.rest': 'Unaccounted', 'flow.grest': 'Other', 'flow.restpct': '{n} % measured', 'flow.soc': 'Charge level', 'flow.temp': 'Temperature',
   'flow.next': 'Next →', 'flow.error': 'Configure at least pv or grid',
   'flow.via.miss': '⚠ “Solar runs through the battery” also needs the output power to the house (<b>battery.power_out</b>); until then the normal layout is used.', 'flow.gas': 'Gas', 'flow.oil': 'Oil', 'flow.water': 'Water', 'gas.heat': 'Heating', 'gas.hw': 'Hot water', 'gas.today': 'Today', 'tag.gas.on': 'Heating', 'tag.water.on': 'Flowing', 'tag.today': 'Today',
